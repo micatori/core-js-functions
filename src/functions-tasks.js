@@ -72,7 +72,7 @@ function getArgumentsCount(funcs) {
  *
  */
 function getPowerFunction(exponent) {
-  return function (x) {
+  return function result(x) {
     return x ** exponent;
   };
 }
@@ -111,13 +111,14 @@ function getPolynom(/* ...coefficients */) {
 function memoize(func) {
   let cache;
   let isCalled = false;
-  return function funcfunc() {
+  const result = function funcfunc() {
     if (!isCalled) {
       cache = func();
       isCalled = true;
     }
     return cache;
   };
+  return result;
 }
 
 /**
